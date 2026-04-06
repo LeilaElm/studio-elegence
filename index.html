@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Élégance — Coiffure, couleur & beauté</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f2ed;
+      --bg-soft:#fbf8f5;
+      --card:#fffdfa;
+      --text:#1f1816;
+      --muted:#6f625d;
+      --line:rgba(31,24,22,.10);
+      --accent:#c98b75;
+      --accent-dark:#a76a55;
+      --dark:#16110f;
+      --shadow:0 20px 60px rgba(24,18,16,.08);
+      --radius:28px;
+      --radius-lg:40px;
+      --container:min(1180px, calc(100% - 40px));
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201,139,117,.12), transparent 28%),
+        linear-gradient(180deg,#fcfaf7 0%, #f6efe8 100%);
+      overflow-x:hidden;
+    }
+
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .container{width:var(--container);margin:0 auto}
+    .section{padding:92px 0}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:12px;
+      font-size:12px;text-transform:uppercase;letter-spacing:.24em;
+      color:var(--muted);margin-bottom:18px
+    }
+    .eyebrow::before{content:"";width:38px;height:1px;background:currentColor;opacity:.6}
+    .title{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(34px,5vw,64px);
+      line-height:1.02;
+      font-weight:600;
+      letter-spacing:-.03em;
+      margin:0;
+    }
+    .subtitle{color:var(--muted);font-size:16px;line-height:1.8;max-width:620px}
+    .btn-row{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:54px;padding:0 24px;border-radius:999px;border:1px solid transparent;
+      transition:.25s ease;font-weight:600
+    }
+    .btn-primary{background:var(--dark);color:#fff}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-secondary{border-color:var(--line);background:rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+    .btn-secondary:hover{border-color:rgba(31,24,22,.22)}
+
+    .site-shell{
+      position:relative;
+      width:min(1320px, calc(100% - 24px));
+      margin:22px auto;
+      background:rgba(255,255,255,.66);
+      border:1px solid rgba(255,255,255,.65);
+      backdrop-filter:blur(14px);
+      border-radius:34px;
+      box-shadow:0 30px 90px rgba(35,26,22,.10);
+      overflow:hidden;
+    }
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 22px;border-bottom:1px solid rgba(31,24,22,.06);
+      background:rgba(255,255,255,.45)
+    }
+    .dots{display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%}
+    .dot:nth-child(1){background:#ff5f57}.dot:nth-child(2){background:#febc2e}.dot:nth-child(3){background:#28c840}
+    .topbar-url{font-size:12px;color:rgba(31,24,22,.45)}
+
+    header{
+      position:sticky;top:0;z-index:30;
+      background:rgba(251,248,245,.78);backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(31,24,22,.06)
+    }
+    .nav{
+      width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+      min-height:82px;gap:20px
+    }
+    .brand{
+      font-family:'Playfair Display',serif;font-size:28px;font-weight:700;letter-spacing:-.03em
+    }
+    .brand small{display:block;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+    .nav-links{display:flex;gap:28px;align-items:center;color:var(--muted);font-size:14px}
+    .nav-cta{padding:12px 18px;border-radius:999px;background:var(--dark);color:#fff;font-size:14px;font-weight:600}
+    .menu-btn{display:none}
+
+    .hero{padding:34px 0 72px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+    .hero-copy{padding:34px 0}
+    .hero-copy p{margin:0 0 28px}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+    .pill{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+    .hero-visual{position:relative}
+    .hero-main{
+      border-radius:36px;overflow:hidden;box-shadow:var(--shadow);position:relative;min-height:640px;
+      background:#e8ddd5
+    }
+    .hero-main img{width:100%;height:640px;object-fit:cover}
+    .hero-badge{
+      position:absolute;left:24px;bottom:24px;background:rgba(18,14,13,.78);color:#fff;
+      backdrop-filter:blur(10px);padding:16px 18px;border-radius:22px;max-width:290px
+    }
+    .hero-badge strong{display:block;font-size:14px;margin-bottom:6px}
+    .hero-badge span{font-size:13px;line-height:1.6;color:rgba(255,255,255,.78)}
+    .floating-card{
+      position:absolute;right:-18px;bottom:36px;width:290px;background:rgba(255,253,250,.95);
+      border:1px solid rgba(31,24,22,.08);border-radius:26px;padding:22px;box-shadow:0 20px 50px rgba(31,24,22,.12)
+    }
+    .floating-card h3{margin:0 0 12px;font-size:18px}
+    .mini-calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 18px}
+    .mini-calendar span{padding:10px 0;text-align:center;border-radius:14px;background:var(--bg-soft);font-size:13px;color:var(--muted)}
+    .mini-calendar span.active{background:var(--dark);color:#fff}
+    .pay-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);padding-top:14px;border-top:1px solid var(--line)}
+
+    .stats{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px
+    }
+    .stat{
+      padding:24px;border-radius:26px;background:rgba(255,255,255,.72);border:1px solid rgba(31,24,22,.06)
+    }
+    .stat strong{display:block;font-family:'Playfair Display',serif;font-size:34px;margin-bottom:8px}
+    .stat span{font-size:13px;line-height:1.6;color:var(--muted)}
+
+    .services-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px
+    }
+    .service-card{
+      padding:28px;border-radius:28px;background:rgba(255,255,255,.78);border:1px solid rgba(31,24,22,.06);box-shadow:var(--shadow)
+    }
+    .service-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:16px}
+    .service-card h3{margin:0;font-size:22px;font-family:'Playfair Display',serif}
+    .service-card p{margin:0 0 18px;color:var(--muted);line-height:1.75;font-size:14px}
+    .price{font-weight:700;font-size:15px}
+    .duration{font-size:13px;color:var(--muted)}
+
+    .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+    .story-card,.booking-card,.gallery-card,.review-card,.faq-card,.contact-card{
+      border-radius:32px;background:rgba(255,255,255,.82);border:1px solid rgba(31,24,22,.06);box-shadow:var(--shadow)
+    }
+    .story-card{padding:38px}
+    .story-card p{color:var(--muted);line-height:1.9;font-size:15px}
+    .story-image{overflow:hidden;border-radius:32px;min-height:100%}
+    .story-image img{width:100%;height:100%;object-fit:cover}
+
+    .gallery-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:28px}
+    .gallery-main,.gallery-stack>div{border-radius:30px;overflow:hidden;position:relative;min-height:260px;box-shadow:var(--shadow)}
+    .gallery-main img,.gallery-stack img{width:100%;height:100%;object-fit:cover}
+    .gallery-stack{display:grid;gap:18px}
+    .caption{
+      position:absolute;left:18px;bottom:18px;background:rgba(17,13,12,.68);color:#fff;padding:10px 14px;border-radius:999px;font-size:12px;backdrop-filter:blur(10px)
+    }
+
+    .booking-card{padding:34px}
+    .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+    .fake-panel{padding:22px;border-radius:24px;background:var(--bg-soft);border:1px solid var(--line)}
+    .fake-panel h4{margin:0 0 16px;font-size:17px}
+    .option-list{display:grid;gap:10px}
+    .option{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid rgba(31,24,22,.07);font-size:14px}
+    .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .slot{padding:12px 8px;border-radius:16px;background:#fff;text-align:center;font-size:13px;border:1px solid rgba(31,24,22,.07)}
+    .slot.active{background:var(--dark);color:#fff}
+    .checkout{margin-top:18px;padding:18px;border-radius:22px;background:#fff;border:1px solid rgba(31,24,22,.07)}
+    .checkout-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:10px}
+    .checkout-row.total{padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--text)}
+
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .review-card{padding:26px}
+    .stars{letter-spacing:.2em;margin-bottom:14px;color:var(--accent-dark)}
+    .review-card p{margin:0 0 18px;color:var(--muted);line-height:1.8;font-size:14px}
+    .review-card strong{font-size:14px}
+
+    .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+    .faq-card{padding:26px}
+    .faq-card h3{margin:0 0 10px;font-size:18px}
+    .faq-card p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
+
+    .contact-wrap{display:grid;grid-template-columns:1fr .9fr;gap:22px;margin-top:28px}
+    .contact-card{padding:34px}
+    .contact-list{display:grid;gap:16px;margin-top:18px}
+    .contact-item{padding:18px 20px;border-radius:20px;background:var(--bg-soft);border:1px solid var(--line)}
+    .contact-item small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:8px}
+    .contact-item strong{font-size:16px}
+    .map-card{border-radius:32px;overflow:hidden;min-height:100%;position:relative;box-shadow:var(--shadow)}
+    .map-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+    .map-overlay{position:absolute;inset:auto 18px 18px 18px;background:rgba(255,255,255,.90);padding:18px;border-radius:22px;font-size:14px;color:var(--muted)}
+
+    footer{padding:34px 0 44px}
+    .footer-card{
+      width:var(--container);margin:0 auto;padding:28px 30px;border-radius:30px;background:var(--dark);color:#fff;
+      display:flex;justify-content:space-between;gap:22px;align-items:center;flex-wrap:wrap
+    }
+    .footer-card strong{font-family:'Playfair Display',serif;font-size:30px;font-weight:600}
+    .footer-card p{margin:8px 0 0;color:rgba(255,255,255,.65);font-size:14px}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links a{padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px}
+
+    @media (max-width: 1080px){
+      .hero-grid,.split-grid,.gallery-layout,.contact-wrap,.booking-grid{grid-template-columns:1fr}
+      .services-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+      .faq-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .floating-card{position:relative;right:auto;bottom:auto;width:100%;margin-top:18px}
+      .hero-main{min-height:auto}.hero-main img{height:560px}
+    }
+
+    @media (max-width: 760px){
+      .site-shell{width:100%;margin:0;border-radius:0}
+      .topbar{padding:12px 14px}.topbar-url{font-size:11px}
+      .nav{min-height:74px}
+      .nav-links,.nav-cta{display:none}
+      .menu-btn{
+        display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+        border:1px solid var(--line);background:rgba(255,255,255,.72);font-size:22px
+      }
+      .section{padding:72px 0}
+      .hero{padding:18px 0 54px}
+      .hero-copy{padding:12px 0 0}
+      .hero-main{border-radius:28px}
+      .hero-main img{height:440px}
+      .hero-badge{left:16px;right:16px;bottom:16px;max-width:none}
+      .services-grid,.reviews-grid,.stats{grid-template-columns:1fr}
+      .gallery-main,.gallery-stack>div{min-height:220px}
+      .booking-card,.story-card,.contact-card{padding:24px}
+      .booking-grid{gap:14px}
+      .slots{grid-template-columns:repeat(2,1fr)}
+      .btn{width:100%}
+      .btn-row{display:grid;grid-template-columns:1fr}
+      .brand{font-size:24px}
+      .brand small{font-size:10px}
+      .title{font-size:clamp(34px, 12vw, 52px)}
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="topbar-url">studio-elegance.fr</div>
+      <div style="width:46px"></div>
+    </div>
+
+    <header>
+      <div class="nav">
+        <a href="#" class="brand">Studio Élégance<small>Coiffure · Couleur · Beauté</small></a>
+        <nav class="nav-links">
+          <a href="#prestations">Prestations</a>
+          <a href="#apropos">À propos</a>
+          <a href="#galerie">Galerie</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href="#reservation" class="nav-cta">Réserver</a>
+        <button class="menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="pill-row">
+              <span class="pill">Salon premium</span>
+              <span class="pill">Réservation en ligne</span>
+              <span class="pill">Coupe · Couleur · Extensions</span>
+            </div>
+            <h1 class="title">La coiffure pensée comme une expérience de beauté.</h1>
+            <p class="subtitle">Un site vitrine fictif haut de gamme conçu pour portfolio, avec une direction artistique moderne, des images immersives et une interface de réservation visuellement crédible.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#reservation">Réserver maintenant</a>
+              <a class="btn btn-secondary" href="#prestations">Voir les prestations</a>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong>10+</strong><span>prestations mises en avant avec prix et durée</span></div>
+              <div class="stat"><strong>100%</strong><span>pensé pour de beaux screens desktop et mobile</span></div>
+              <div class="stat"><strong>Premium</strong><span>direction artistique chic, féminine et moderne</span></div>
+              <div class="stat"><strong>UI/UX</strong><span>parcours clair avec réservation illustrative</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-main">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80" alt="Coiffure premium">
+              <div class="hero-badge">
+                <strong>Couleur, coupe & soins sur mesure</strong>
+                <span>Un univers chic et rassurant pensé pour sublimer les prestations et donner envie de réserver au premier regard.</span>
+              </div>
+            </div>
+            <div class="floating-card">
+              <h3>Réservation rapide</h3>
+              <div class="mini-calendar">
+                <span>10:00</span><span class="active">11:30</span><span>14:00</span><span>15:30</span>
+                <span>16:00</span><span>16:30</span><span>17:00</span><span>18:00</span>
+              </div>
+              <div class="pay-row"><span>Balayage signature</span><strong>145 €</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prestations">
+        <div class="container">
+          <div class="eyebrow">Prestations</div>
+          <h2 class="title">Des services conçus pour révéler chaque style.</h2>
+          <p class="subtitle">Une grille claire, élégante et commerciale, idéale pour montrer le positionnement du salon et la facilité de réservation.</p>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-top"><h3>Coupe femme</h3><span class="duration">45 min</span></div>
+              <p>Diagnostic, coupe personnalisée et mise en forme pour un résultat précis et harmonieux.</p>
+              <div class="price">À partir de 55 €</div>
+            </article>
+            <article class="service-card">
+              <div class="service-top"><h3>Brushing signature</h3><span class="duration">35 min</span></div>
+              <p>Un coiffage souple, lumineux et élégant pour une finition impeccable au quotidien.</p>
+              <div class="price">À partir de 35 €</div>
+            </article>
+            <article class="service-card">
+              <div class="service-top"><h3>Coupe + brushing</h3><span class="duration">1 h 15</span></div>
+              <p>La prestation complète pour redonner mouvement, structure et douceur à la chevelure.</p>
+              <div class="price">À partir de 78 €</div>
+            </article>
+            <article class="service-card">
+              <div class="service-top"><h3>Coloration racines</h3><span class="duration">1 h 30</span></div>
+              <p>Une couleur nette et élégante, travaillée pour respecter l’éclat et la matière du cheveu.</p>
+              <div class="price">À partir de 89 €</div>
+            </article>
+            <article class="service-card">
+              <div class="service-top"><h3>Balayage lumière</h3><span class="duration">2 h 30</span></div>
+              <p>Des reflets subtils et une dimension naturelle pour illuminer la coiffure avec finesse.</p>
+              <div class="price">À partir de 145 €</div>
+            </article>
+            <article class="service-card">
+              <div class="service-top"><h3>Extensions</h3><span class="duration">Sur devis</span></div>
+              <p>Volume, longueur et fondu naturel avec un accompagnement entièrement personnalisé.</p>
+              <div class="price">Projet sur mesure</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="apropos">
+        <div class="container split-grid">
+          <div class="story-card">
+            <div class="eyebrow">À propos</div>
+            <h2 class="title" style="font-size:clamp(30px,4vw,54px)">Un salon imaginé comme une parenthèse élégante.</h2>
+            <p>Studio Élégance met à l’honneur une beauté raffinée, des gestes précis et une expérience chaleureuse. Cette maquette de site portfolio a été pensée pour refléter un univers premium : visuels immersifs, hiérarchie éditoriale claire, tons doux et composition haut de gamme.</p>
+            <p>Le but est de montrer un vrai savoir-faire en création de site vitrine moderne pour un commerce local dans l’univers de la beauté, avec un rendu crédible, commercial et inspirant.</p>
+            <div class="btn-row" style="margin-top:26px">
+              <a class="btn btn-primary" href="#galerie">Découvrir la galerie</a>
+            </div>
+          </div>
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Salon de coiffure moderne">
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="galerie">
+        <div class="container">
+          <div class="eyebrow">Galerie</div>
+          <h2 class="title">Un univers visuel conçu pour être photogénique en portfolio.</h2>
+          <p class="subtitle">Cette section est pensée pour produire de très beaux screens dans un mockup Mac, iPhone ou iPad.</p>
+
+          <div class="gallery-layout">
+            <div class="gallery-main">
+              <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80" alt="Portrait coiffure">
+              <div class="caption">Coloration & lumière</div>
+            </div>
+            <div class="gallery-stack">
+              <div>
+                <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=1000&q=80" alt="Détail coiffure">
+                <div class="caption">Détails beauté</div>
+              </div>
+              <div>
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1000&q=80" alt="Salon premium">
+                <div class="caption">Ambiance salon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="reservation">
+        <div class="container">
+          <div class="eyebrow">Réservation</div>
+          <h2 class="title">Une interface de réservation visuellement crédible.</h2>
+          <p class="subtitle">Cette section est illustrative. Elle sert à montrer ton savoir-faire UI/UX avec un tunnel de réservation chic, fluide et rassurant.</p>
+
+          <div class="booking-card">
+            <div class="booking-grid">
+              <div class="fake-panel">
+                <h4>1. Choisir une prestation</h4>
+                <div class="option-list">
+                  <div class="option"><span>Coupe + brushing</span><strong>78 €</strong></div>
+                  <div class="option"><span>Coloration racines</span><strong>89 €</strong></div>
+                  <div class="option"><span>Balayage lumière</span><strong>145 €</strong></div>
+                  <div class="option"><span>Soin profond</span><strong>42 €</strong></div>
+                </div>
+              </div>
+
+              <div class="fake-panel">
+                <h4>2. Choisir un créneau</h4>
+                <div class="slots">
+                  <div class="slot">09:30</div>
+                  <div class="slot active">11:30</div>
+                  <div class="slot">13:00</div>
+                  <div class="slot">14:30</div>
+                  <div class="slot">16:00</div>
+                  <div class="slot">17:30</div>
+                </div>
+                <div class="checkout">
+                  <div class="checkout-row"><span>Prestation</span><strong>Balayage lumière</strong></div>
+                  <div class="checkout-row"><span>Date</span><strong>Jeudi 18 juin</strong></div>
+                  <div class="checkout-row"><span>Heure</span><strong>11:30</strong></div>
+                  <div class="checkout-row total"><span>Total</span><strong>145 €</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Avis clientes</div>
+          <h2 class="title">Une expérience rassurante, raffinée et professionnelle.</h2>
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Un site élégant et très immersif. L’univers premium du salon est parfaitement retranscrit et donne immédiatement envie de réserver.</p>
+              <strong>Camille R.</strong>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>La présentation des prestations est claire, chic et rassurante. Le parcours de réservation est fluide et très crédible visuellement.</p>
+              <strong>Sofia L.</strong>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Un faux projet portfolio qui ressemble à un vrai site client. Les visuels, les typographies et le rythme de page sont super réussis.</p>
+              <strong>Inès M.</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="title">Des réponses claires pour rassurer avant la réservation.</h2>
+          <div class="faq-grid">
+            <article class="faq-card">
+              <h3>Peut-on modifier un rendez-vous ?</h3>
+              <p>Oui, la maquette prévoit un parcours simple et intuitif pour modifier ou reprogrammer une prestation en toute fluidité.</p>
+            </article>
+            <article class="faq-card">
+              <h3>Le paiement se fait-il en ligne ?</h3>
+              <p>Dans cette version portfolio, l’interface de paiement est illustrative. Elle sert à montrer une expérience premium et crédible.</p>
+            </article>
+            <article class="faq-card">
+              <h3>Les extensions sont-elles sur devis ?</h3>
+              <p>Oui, les prestations complexes comme les extensions ou les transformations importantes sont présentées comme des projets sur mesure.</p>
+            </article>
+            <article class="faq-card">
+              <h3>Le site est-il responsive ?</h3>
+              <p>Oui, toute la maquette a été pensée pour produire un rendu soigné sur desktop et mobile, idéal pour les captures portfolio.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Contact</div>
+          <h2 class="title">Un dernier écran fort pour terminer le projet.</h2>
+          <p class="subtitle">Cette section permet d’obtenir une belle fin de page pour tes captures : infos, horaires, localisation et bloc de contact premium.</p>
+          <div class="contact-wrap">
+            <div class="contact-card">
+              <div class="contact-list">
+                <div class="contact-item"><small>Téléphone</small><strong>01 84 00 00 00</strong></div>
+                <div class="contact-item"><small>Email</small><strong>bonjour@studio-elegance.fr</strong></div>
+                <div class="contact-item"><small>Adresse</small><strong>18 rue des Fleurs, Paris 8e</strong></div>
+                <div class="contact-item"><small>Horaires</small><strong>Mardi – Samedi · 9h30 à 19h00</strong></div>
+              </div>
+            </div>
+            <div class="map-card">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Façade salon">
+              <div class="map-overlay">Studio Élégance · Une adresse fictive mise en scène pour un rendu portfolio élégant et réaliste.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-card">
+        <div>
+          <strong>Studio Élégance</strong>
+          <p>Faux projet portfolio — site vitrine premium pour un salon de coiffure moderne.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#prestations">Prestations</a>
+          <a href="#reservation">Réservation</a>
+          <a href="#galerie">Galerie</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
